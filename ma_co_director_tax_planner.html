@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Director Tax Planner - MA &amp; Co Accountants</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #17130f;
+    --bg2: #221d18;
+    --bg3: #2b241d;
+    --panel: #241f1a;
+    --panel-strong: #2d2721;
+    --panel-soft: #3a322a;
+    --panel-light: #eadfcd;
+    --panel-light-2: #d9c9b1;
+    --text: #f5eee1;
+    --text2: #cabfae;
+    --text3: #9a8f81;
+    --text-dark: #1f1812;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --green: #25a276;
+    --green-dk: #15684e;
+    --green-soft: rgba(37,162,118,0.18);
+    --red: #df6d61;
+    --amber: #d08c2f;
+    --dark-red: #c14b46;
+    --ink-blue: #4f85c5;
+    --shadow-sm: 0 12px 32px rgba(0,0,0,0.24);
+    --shadow-lg: 0 30px 80px rgba(0,0,0,0.32);
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --font-sans: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #120f0c;
+      --bg2: #1b1713;
+      --bg3: #241e18;
+      --panel: #1f1a16;
+      --panel-strong: #29231d;
+      --panel-soft: #342b23;
+      --panel-light: #e6dbc8;
+      --panel-light-2: #d4c1a5;
+      --text: #f6efe3;
+      --text2: #cdbfa9;
+      --text3: #948877;
+      --shadow-sm: 0 12px 32px rgba(0,0,0,0.28);
+      --shadow-lg: 0 30px 80px rgba(0,0,0,0.34);
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at top left, rgba(37,162,118,0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(208,140,47,0.12), transparent 24%),
+      radial-gradient(circle at 50% 120%, rgba(79,133,197,0.1), transparent 30%),
+      linear-gradient(180deg, var(--bg), var(--bg3));
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1.4rem 1.5rem;
+    background:
+      radial-gradient(circle at top right, rgba(37,162,118,0.18), transparent 24%),
+      linear-gradient(135deg, #5a554d, #8b847a);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .brand {
+    font-size: 11px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.45rem;
+  }
+  .ttl {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: var(--text);
+  }
+  .sub {
+    max-width: 58ch;
+    margin-top: 0.75rem;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,238,225,0.88);
+  }
+  .yr {
+    min-width: 185px;
+    padding: 0.8rem 0.95rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: linear-gradient(160deg, rgba(45,39,33,0.94), rgba(65,57,48,0.92));
+    text-align: right;
+    font-size: 11px;
+    color: rgba(245,238,225,0.8);
+    line-height: 1.7;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .strat {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(47,40,33,0.92), rgba(36,31,26,0.96));
+    box-shadow: var(--shadow-sm);
+  }
+  .sb {
+    flex: 1;
+    min-height: 64px;
+    padding: 0.75rem 0.7rem;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.35;
+    transition: transform .18s ease, background .18s ease, color .18s ease;
+  }
+  .sb:hover { transform: translateY(-1px); }
+  .sb.on {
+    background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(195,226,215,0.82));
+    color: var(--text-dark);
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  }
+  .sb strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: inherit;
+    margin-bottom: 2px;
+  }
+  .layout { display: grid; grid-template-columns: minmax(0,320px) minmax(0,1fr); gap: 1.2rem; }
+  .lp, .rp { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: linear-gradient(180deg, rgba(36,31,26,0.98), rgba(31,27,22,0.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .ilbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text2);
+    margin-bottom: 3px;
+  }
+  .ival {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+  .hint {
+    margin-top: 0.55rem;
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.55;
+  }
+  input[type=range] {
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green), rgba(29,143,106,0.2));
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--green);
+    box-shadow: 0 4px 14px rgba(15,96,73,0.2);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--green);
+    box-shadow: 0 4px 14px rgba(15,96,73,0.2);
+  }
+  .togrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .toglbl { font-size: 14px; color: var(--text); font-weight: 600; }
+  .togsub { font-size: 11px; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+  .tog {
+    width: 42px;
+    height: 24px;
+    background: var(--border2);
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    flex-shrink: 0;
+    transition: background .2s ease;
+  }
+  .tog.on { background: var(--green); }
+  .tog::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: left .2s ease;
+  }
+  .tog.on::after { left: 21px; }
+  .advice {
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.25rem;
+    background:
+      radial-gradient(circle at top right, rgba(37,162,118,0.22), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(79,133,197,0.16), transparent 28%),
+      linear-gradient(135deg, #2c2722, #4d463e);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  .advice-over {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(108,221,180,0.84);
+    margin-bottom: 0.35rem;
+  }
+  .advice-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.05;
+    color: var(--text);
+  }
+  .advice-copy {
+    margin-top: 0.5rem;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(245,238,225,0.82);
+  }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.85rem; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.12);
+    font-size: 11px;
+    color: rgba(245,238,225,0.92);
+  }
+  .sumcard {
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    background: linear-gradient(180deg, var(--panel-light), #d8ccb9);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid var(--green);
+    box-shadow: var(--shadow-sm);
+  }
+  .sumlbl { font-size: 11px; color: rgba(31,24,18,0.68); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .sumamt { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 600; color: var(--green); line-height: 1; }
+  .sumdesc { font-size: 13px; color: rgba(31,24,18,0.8); margin-top: 0.55rem; line-height: 1.7; }
+  .alerts { display: flex; flex-direction: column; gap: 8px; }
+  .alert {
+    border-radius: 13px;
+    padding: 0.78rem 0.9rem;
+    background: linear-gradient(180deg, rgba(53,45,38,0.96), rgba(41,35,30,0.96));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .alert.err { border-left-color: var(--red); }
+  .alert.ok { border-left-color: var(--green); }
+  .mets { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .met {
+    background: linear-gradient(180deg, rgba(36,31,26,0.98), rgba(31,27,22,0.98));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.8rem 0.85rem;
+  }
+  .mlbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #a99c89;
+    margin-bottom: 0.35rem;
+  }
+  .mval { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .tr { color: var(--red); }
+  .ta { color: var(--amber); }
+  .tg { color: var(--green); }
+  .tdt { color: var(--dark-red); }
+  .tb { color: var(--ink-blue); }
+  .chart-area {
+    background: linear-gradient(180deg, rgba(36,31,26,0.98), rgba(31,27,22,0.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .clbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text2);
+    margin-bottom: 0.25rem;
+  }
+  .chart-note { font-size: 12px; color: #b2a591; margin-bottom: 0.8rem; line-height: 1.6; }
+  .cw { position: relative; width: 100%; height: 210px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
+  .li { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #b8aa94; }
+  .ld { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+  .brow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(36,31,26,0.98), rgba(31,27,22,0.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+  }
+  .blbl { font-size: 12px; color: var(--text2); }
+  .bval { font-size: 15px; font-weight: 600; color: var(--text); }
+  .foot {
+    margin-top: 1.25rem;
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.8;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(180deg, rgba(45,39,33,0.96), rgba(34,29,24,0.98));
+  }
+  .foot a { color: #72d8b3; text-decoration: none; font-weight: 600; }
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; }
+    .yr { text-align: left; min-width: 0; }
+    .layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .strat { display: grid; grid-template-columns: 1fr 1fr; }
+    .mets { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 520px) {
+    body { padding: 1rem 0.85rem 2rem; }
+    .hero { padding: 1.2rem 1.1rem; }
+    .strat { grid-template-columns: 1fr; }
+    .brow { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="brand">MA &amp; Co Accountants</div>
+      <div class="ttl">Director Tax Planner</div>
+      <div class="sub">Model salary, dividends, reserves and buffer levels to find a cleaner extraction plan. The calculator now tests whether your dividends still fit inside estimated distributable reserves instead of just assuming the company can pay them.</div>
+    </div>
+    <div class="yr">Tax year: 6 April 2025 to 5 April 2026<br>Indicative only<br>Default bands assume England, Wales or Northern Ireland</div>
+  </div>
+
+  <div class="strat">
+    <button class="sb on" id="bl" onclick="setStrat('low')"><strong>Low salary</strong>£12,570</button>
+    <button class="sb" id="bh" onclick="setStrat('high')"><strong>Higher salary</strong>£50,270</button>
+    <button class="sb" id="bb" onclick="setStrat('best')"><strong>Best tested</strong>Auto-fit salary</button>
+    <button class="sb" id="bcu" onclick="setStrat('custom')"><strong>Custom</strong>Manual salary</button>
+  </div>
+
+  <div class="layout">
+    <div class="lp">
+      <div class="card">
+        <div class="ilbl">Company profit before director pay</div>
+        <div class="ival" id="vp">£120,000</div>
+        <input type="range" min="20000" max="500000" step="1000" value="120000" id="sp" oninput="upd()">
+      </div>
+      <div class="card">
+        <div class="ilbl">Brought-forward retained reserves</div>
+        <div class="ival" id="vr">£0</div>
+        <input type="range" min="0" max="250000" step="1000" value="0" id="sr" oninput="upd()">
+        <div class="hint">Use the distributable reserves figure from your accounts or dashboard if you have one.</div>
+      </div>
+      <div class="card">
+        <div class="ilbl">Director salary</div>
+        <div class="ival" id="vs">£12,570</div>
+        <input type="range" min="0" max="100000" step="100" value="12570" id="ss" oninput="upd('custom')">
+      </div>
+      <div class="card">
+        <div class="ilbl">Dividends to draw</div>
+        <div class="ival" id="vd">£50,000</div>
+        <input type="range" min="0" max="250000" step="100" value="50000" id="sd" oninput="upd()">
+        <div class="hint">This is your target draw. The planner will cap it if reserves and buffer do not support that level.</div>
+      </div>
+      <div class="card">
+        <div class="ilbl">Other personal income</div>
+        <div class="ival" id="vo">£0</div>
+        <input type="range" min="0" max="100000" step="500" value="0" id="so" oninput="upd()">
+        <div class="hint">Used for tax banding only. It does not count as extra take-home from this company.</div>
+      </div>
+      <div class="card">
+        <div class="ilbl">Buffer to keep in company</div>
+        <div class="ival" id="vb">£0</div>
+        <input type="range" min="0" max="150000" step="1000" value="0" id="sb" oninput="upd()">
+        <div class="hint">Use this to ring-fence cash for Corporation Tax, VAT, PAYE or working capital before paying dividends.</div>
+      </div>
+      <div class="card">
+        <div class="togrow">
+          <div>
+            <div class="toglbl">Employment Allowance eligible</div>
+            <div class="togsub">Turn this on only if another employee is also liable for employer NIC. It is usually off for a single-director company.</div>
+          </div>
+          <button class="tog" id="tea" onclick="toggleEA()" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rp">
+      <div class="advice">
+        <div class="advice-over">Recommended for this setup</div>
+        <div class="advice-title" id="rt">Salary £0 + dividends £0</div>
+        <div class="advice-copy" id="rd">The planner compares salary points across the full range and keeps the best tested net result that still respects your retained-reserve buffer.</div>
+        <div class="pillrow">
+          <span class="pill" id="rp1">Potential uplift £0</span>
+          <span class="pill" id="rp2">Max dividend now £0</span>
+          <span class="pill" id="rp3">Buffer target £0</span>
+          <span class="pill" id="rp4">Gross draw target £0</span>
+        </div>
+      </div>
+
+      <div class="sumcard">
+        <div class="sumlbl" id="sl">Current selected plan</div>
+        <div class="sumamt" id="sa">£0</div>
+        <div class="sumdesc" id="sd2"></div>
+      </div>
+
+      <div class="alerts" id="alerts"></div>
+
+      <div class="mets">
+        <div class="met"><div class="mlbl">Corporation tax</div><div class="mval" id="mct">-</div></div>
+        <div class="met"><div class="mlbl">Employer NIC (net)</div><div class="mval" id="menic">-</div></div>
+        <div class="met"><div class="mlbl">Income tax (PAYE)</div><div class="mval" id="mit">-</div></div>
+        <div class="met"><div class="mlbl">Employee NIC</div><div class="mval" id="meenic">-</div></div>
+        <div class="met"><div class="mlbl">Dividend tax</div><div class="mval" id="mdt">-</div></div>
+        <div class="met"><div class="mlbl">Retained reserves left</div><div class="mval" id="mret">-</div></div>
+        <div class="met"><div class="mlbl">Max dividend now</div><div class="mval" id="mcap">-</div></div>
+        <div class="met"><div class="mlbl">Current-year result after CT</div><div class="mval" id="myr">-</div></div>
+      </div>
+
+      <div class="chart-area">
+        <div class="clbl">How this plan allocates profit and reserves</div>
+        <div class="chart-note">The chart reflects your selected salary, the dividends actually supportable after the reserve buffer, and the reserves left after the plan.</div>
+        <div class="cw"><canvas id="myChart"></canvas></div>
+        <div class="legend">
+          <span class="li"><span class="ld" style="background:#1d8f6a"></span>Director take-home</span>
+          <span class="li"><span class="ld" style="background:#0f6049"></span>Retained reserves left</span>
+          <span class="li"><span class="ld" style="background:#cf554d"></span>Corporation tax</span>
+          <span class="li"><span class="ld" style="background:#a56a1c"></span>Employer NIC</span>
+          <span class="li"><span class="ld" style="background:#8c2e2e"></span>Income tax</span>
+          <span class="li"><span class="ld" style="background:#c57c36"></span>Employee NIC</span>
+          <span class="li"><span class="ld" style="background:#21354d"></span>Dividend tax</span>
+        </div>
+      </div>
+
+      <div class="brow">
+        <div class="bc"><span class="blbl">Total tax cost</span><span class="bval tr" id="btot">-</span></div>
+        <div class="bc"><span class="blbl">Effective tax rate on current-year profit</span><span class="bval" id="beff">-</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="foot">
+    Indicative only for the 2025/26 tax year. Assumes one UK limited company director, standard UK dividend rules, and income tax bands for England, Wales or Northern Ireland. Scottish salary tax, student loans, benefits in kind, associated companies and payroll edge cases are not modelled. Employment Allowance is disabled by default because GOV.UK says a single-director company cannot claim it if that director is the only employee liable for secondary Class 1 NIC.
+    &nbsp;|&nbsp; <a href="https://www.maandcoaccountants.com" target="_blank" rel="noreferrer">www.maandcoaccountants.com</a>
+    &nbsp;|&nbsp; <a href="mailto:info@maandcoaccountants.com">info@maandcoaccountants.com</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let chart;
+let eaOn = false;
+
+const fmt = n => (n < 0 ? '-£' + Math.round(Math.abs(n)).toLocaleString('en-GB') : '£' + Math.round(n).toLocaleString('en-GB'));
+const pct = n => n.toFixed(1) + '%';
+
+function corpTax(taxableProfit) {
+  if (taxableProfit <= 0) return 0;
+  if (taxableProfit <= 50000) return taxableProfit * 0.19;
+  if (taxableProfit >= 250000) return taxableProfit * 0.25;
+  return taxableProfit * 0.25 - (250000 - taxableProfit) * (3 / 200);
+}
+
+function calc(profit, salary, divReq, eaEligible, other, reserves, buffer) {
+  const PA = 12570;
+  const BRL = 50270;
+  const HRL = 125140;
+  const DA = 500;
+  const ST = 5000;
+
+  const grossEmployerNic = Math.max(0, (salary - ST) * 0.15);
+  const relief = eaEligible ? Math.min(grossEmployerNic, 10500) : 0;
+  const employerNic = grossEmployerNic - relief;
+
+  const preCtProfit = profit - salary - employerNic;
+  const ct = corpTax(preCtProfit);
+  const currentYearAfterTax = preCtProfit - ct;
+
+  const distributableBeforeDividend = reserves + currentYearAfterTax;
+  const maxDividend = Math.max(0, distributableBeforeDividend - buffer);
+  const div = Math.min(divReq, maxDividend);
+  const retainedAfterPlan = distributableBeforeDividend - div;
+
+  let employeeNic = 0;
+  if (salary > PA) {
+    employeeNic += (Math.min(salary, BRL) - PA) * 0.08;
+    if (salary > BRL) employeeNic += (salary - BRL) * 0.02;
+  }
+
+  const nonSavingsIncome = salary + other;
+  const totalIncome = nonSavingsIncome + div;
+  const effectivePA = totalIncome > 100000 ? Math.max(0, PA - Math.floor((totalIncome - 100000) / 2)) : PA;
+  const taxableSalaryIncome = Math.max(0, nonSavingsIncome - effectivePA);
+  const basicRateWidth = Math.max(0, BRL - effectivePA);
+  const higherRateWidth = HRL - BRL;
+
+  let incomeTax = 0;
+  if (taxableSalaryIncome > 0) {
+    incomeTax += Math.min(taxableSalaryIncome, basicRateWidth) * 0.20;
+    if (taxableSalaryIncome > basicRateWidth) {
+      incomeTax += Math.min(taxableSalaryIncome - basicRateWidth, higherRateWidth) * 0.40;
+      if (taxableSalaryIncome > basicRateWidth + higherRateWidth) {
+        incomeTax += (taxableSalaryIncome - basicRateWidth - higherRateWidth) * 0.45;
+      }
+    }
+  }
+
+  const paLeftForDividends = Math.max(0, effectivePA - Math.min(effectivePA, nonSavingsIncome));
+  const taxableDividends = Math.max(0, div - paLeftForDividends - DA);
+
+  let dividendTax = 0;
+  if (taxableDividends > 0) {
+    const remainingBasicBand = Math.max(0, basicRateWidth - taxableSalaryIncome);
+    dividendTax += Math.min(taxableDividends, remainingBasicBand) * 0.0875;
+    if (taxableDividends > remainingBasicBand) {
+      dividendTax += Math.min(taxableDividends - remainingBasicBand, higherRateWidth) * 0.3375;
+      if (taxableDividends - remainingBasicBand > higherRateWidth) {
+        dividendTax += (taxableDividends - remainingBasicBand - higherRateWidth) * 0.3935;
+      }
+    }
+  }
+
+  const takeHome = (salary - incomeTax - employeeNic) + (div - dividendTax);
+  const totalTax = ct + employerNic + employeeNic + incomeTax + dividendTax;
+  const effRate = profit > 0 ? (totalTax / profit) * 100 : 0;
+
+  return {
+    salary,
+    div,
+    divReq,
+    relief,
+    employerNic,
+    ct,
+    currentYearAfterTax,
+    maxDividend,
+    retainedAfterPlan,
+    employeeNic,
+    incomeTax,
+    dividendTax,
+    takeHome,
+    totalTax,
+    effRate,
+    preCtProfit,
+    buffer,
+    grossDraw: salary + div
+  };
+}
+
+function isBetterCandidate(result, best) {
+  if (!best) return true;
+  if (result.takeHome > best.takeHome + 0.5) return true;
+  if (result.takeHome < best.takeHome - 0.5) return false;
+  if (result.retainedAfterPlan > best.retainedAfterPlan + 0.5) return true;
+  if (result.retainedAfterPlan < best.retainedAfterPlan - 0.5) return false;
+  return result.salary < best.salary;
+}
+
+function findBest(profit, targetGrossDraw, eaEligible, other, reserves, buffer) {
+  const maxSalary = Math.min(100000, Math.max(0, targetGrossDraw));
+  const candidates = new Set([0, 5000, 6500, 9100, 12570, 50270, 100000]);
+  for (let salary = 0; salary <= maxSalary; salary += 100) candidates.add(salary);
+
+  let bestSafeFull = null;
+  let bestSafePartial = null;
+  let bestFallbackFull = null;
+  let bestFallbackPartial = null;
+
+  candidates.forEach(salary => {
+    if (salary > maxSalary) return;
+
+    const desiredDividend = Math.max(0, targetGrossDraw - salary);
+    const result = calc(profit, salary, desiredDividend, eaEligible, other, reserves, buffer);
+    const safe = result.retainedAfterPlan >= buffer - 0.5;
+    const fullTargetMet = targetGrossDraw - result.grossDraw <= 0.5;
+
+    if (fullTargetMet) {
+      if (isBetterCandidate(result, bestFallbackFull)) bestFallbackFull = result;
+    } else if (isBetterCandidate(result, bestFallbackPartial)) {
+      bestFallbackPartial = result;
+    }
+
+    if (safe) {
+      if (fullTargetMet) {
+        if (isBetterCandidate(result, bestSafeFull)) bestSafeFull = result;
+      } else if (isBetterCandidate(result, bestSafePartial)) {
+        bestSafePartial = result;
+      }
+    }
+  });
+
+  return bestSafeFull || bestSafePartial || bestFallbackFull || bestFallbackPartial;
+}
+
+function metricTone(value, positiveTone, negativeTone) {
+  return value < 0 ? negativeTone : positiveTone;
+}
+
+function setMetric(id, text, tone) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'mval ' + tone;
+}
+
+function renderAlerts(result, best) {
+  const alerts = [];
+  const targetGrossDraw = result.salary + result.divReq;
+
+  if (result.div < result.divReq) {
+    alerts.push({
+      tone: 'err',
+      text: 'Dividend request capped at ' + fmt(result.div) + '. Estimated dividend capacity after preserving your buffer is ' + fmt(result.maxDividend) + '.'
+    });
+  }
+
+  if (result.retainedAfterPlan < result.buffer) {
+    alerts.push({
+      tone: 'err',
+      text: 'This plan leaves ' + fmt(result.retainedAfterPlan) + ' in retained reserves, below your buffer target of ' + fmt(result.buffer) + '.'
+    });
+  }
+
+  if (result.currentYearAfterTax < 0) {
+    alerts.push({
+      tone: 'warn',
+      text: 'Salary and employer NIC push the current year into a post-tax loss of ' + fmt(Math.abs(result.currentYearAfterTax)) + '. Any dividends now depend on brought-forward reserves.'
+    });
+  }
+
+  if (eaOn) {
+    alerts.push({
+      tone: 'warn',
+      text: 'Employment Allowance is switched on. Keep it on only if another employee is also liable for secondary Class 1 NIC.'
+    });
+  }
+
+  if (best.grossDraw < targetGrossDraw - 0.5) {
+    alerts.push({
+      tone: 'err',
+      text: 'The full gross draw target of ' + fmt(targetGrossDraw) + ' is not supportable with the current profit, reserves and buffer. The best tested safe plan pays ' + fmt(best.grossDraw) + ' gross.'
+    });
+  }
+
+  if (!alerts.length) {
+    const gain = best.takeHome - result.takeHome;
+    alerts.push({
+      tone: 'ok',
+      text: gain > 0.5
+        ? 'Your current selection is workable, but the best tested salary improves net take-home by ' + fmt(gain) + ' while still respecting the buffer.'
+        : 'Your current selection already sits at or very close to the best tested net result for these assumptions.'
+    });
+  }
+
+  const box = document.getElementById('alerts');
+  box.innerHTML = alerts.map(alert => '<div class="alert ' + (alert.tone === 'warn' ? '' : alert.tone) + '">' + alert.text + '</div>').join('');
+}
+
+function setButtons(active) {
+  ['bl', 'bh', 'bb', 'bcu'].forEach(id => document.getElementById(id).classList.remove('on'));
+  document.getElementById(active).classList.add('on');
+}
+
+function setStrat(strategy) {
+  if (strategy === 'low') document.getElementById('ss').value = 12570;
+  if (strategy === 'high') document.getElementById('ss').value = 50270;
+  if (strategy === 'best') {
+    const targetGrossDraw = +document.getElementById('ss').value + +document.getElementById('sd').value;
+    const best = findBest(
+      +document.getElementById('sp').value,
+      targetGrossDraw,
+      eaOn,
+      +document.getElementById('so').value,
+      +document.getElementById('sr').value,
+      +document.getElementById('sb').value
+    );
+    document.getElementById('ss').value = best.salary;
+    document.getElementById('sd').value = Math.round(best.div);
+  }
+  setButtons(strategy === 'low' ? 'bl' : strategy === 'high' ? 'bh' : strategy === 'best' ? 'bb' : 'bcu');
+  upd();
+}
+
+function toggleEA() {
+  eaOn = !eaOn;
+  document.getElementById('tea').classList.toggle('on', eaOn);
+  document.getElementById('tea').setAttribute('aria-pressed', String(eaOn));
+  upd();
+}
+
+function upd(mode) {
+  if (mode === 'custom') setButtons('bcu');
+
+  const profit = +document.getElementById('sp').value;
+  const reserves = +document.getElementById('sr').value;
+  const salary = +document.getElementById('ss').value;
+  const divReq = +document.getElementById('sd').value;
+  const other = +document.getElementById('so').value;
+  const buffer = +document.getElementById('sb').value;
+  const targetGrossDraw = salary + divReq;
+
+  document.getElementById('vp').textContent = fmt(profit);
+  document.getElementById('vr').textContent = fmt(reserves);
+  document.getElementById('vs').textContent = fmt(salary);
+  document.getElementById('vd').textContent = fmt(divReq);
+  document.getElementById('vo').textContent = fmt(other);
+  document.getElementById('vb').textContent = fmt(buffer);
+
+  const result = calc(profit, salary, divReq, eaOn, other, reserves, buffer);
+  const best = findBest(profit, targetGrossDraw, eaOn, other, reserves, buffer);
+  const uplift = best.takeHome - result.takeHome;
+  const fullTargetMet = best.grossDraw >= targetGrossDraw - 0.5;
+
+  document.getElementById('rt').textContent = fmt(best.salary) + ' salary + ' + fmt(best.div) + ' dividends';
+  document.getElementById('rd').textContent =
+    (uplift > 0.5
+      ? 'This mix adds ' + fmt(uplift) + ' of net take-home compared with your current selection.'
+      : 'Your current selection is already at or near the strongest tested net result.') +
+    (fullTargetMet
+      ? ' It is the strongest tested split for a gross draw target of ' + fmt(targetGrossDraw) + '.'
+      : ' The full gross draw target of ' + fmt(targetGrossDraw) + ' is not currently achievable, so this is the strongest tested net outcome at ' + fmt(best.grossDraw) + ' gross draw.') +
+    ' It leaves ' + fmt(best.retainedAfterPlan) + ' in retained reserves after the plan.';
+  document.getElementById('rp1').textContent = uplift > 0.5 ? 'Potential uplift ' + fmt(uplift) : 'Current plan already efficient';
+  document.getElementById('rp2').textContent = 'Max dividend now ' + fmt(result.maxDividend);
+  document.getElementById('rp3').textContent = 'Buffer target ' + fmt(buffer);
+  document.getElementById('rp4').textContent = 'Gross draw target ' + fmt(targetGrossDraw);
+
+  document.getElementById('sl').textContent = 'Current selected plan';
+  document.getElementById('sa').textContent = fmt(result.takeHome);
+  const takeHomeShare = profit > 0 ? (result.takeHome / profit) * 100 : 0;
+  const reserveCopy = result.retainedAfterPlan >= buffer
+    ? 'Leaves ' + fmt(result.retainedAfterPlan) + ' in retained reserves after the plan.'
+    : 'Leaves only ' + fmt(result.retainedAfterPlan) + ', which is below the buffer target.';
+  document.getElementById('sd2').textContent =
+    'Selected mix: ' + fmt(salary) + ' salary and ' + fmt(result.div) + ' dividends. Net take-home equals ' +
+    takeHomeShare.toFixed(0) + '% of current-year profit. ' + reserveCopy;
+
+  renderAlerts(result, best);
+
+  setMetric('mct', fmt(result.ct), 'tr');
+  setMetric('menic', fmt(result.employerNic) + (result.relief > 0 ? ' (EA saved ' + fmt(result.relief) + ')' : ''), 'ta');
+  setMetric('mit', fmt(result.incomeTax), 'tdt');
+  setMetric('meenic', fmt(result.employeeNic), 'ta');
+  setMetric('mdt', fmt(result.dividendTax), 'tb');
+  setMetric('mret', fmt(result.retainedAfterPlan), metricTone(result.retainedAfterPlan, 'tg', 'tr'));
+  setMetric('mcap', fmt(result.maxDividend), metricTone(result.maxDividend, 'tb', 'tr'));
+  setMetric('myr', fmt(result.currentYearAfterTax), metricTone(result.currentYearAfterTax, 'tg', 'tr'));
+
+  document.getElementById('btot').textContent = fmt(result.totalTax);
+  document.getElementById('beff').textContent = pct(result.effRate);
+
+  const retainedColor = result.retainedAfterPlan >= 0 ? '#0f6049' : '#cf554d';
+  const values = [
+    Math.round(result.takeHome),
+    Math.round(result.retainedAfterPlan),
+    Math.round(result.ct),
+    Math.round(result.employerNic),
+    Math.round(result.incomeTax),
+    Math.round(result.employeeNic),
+    Math.round(result.dividendTax)
+  ];
+  const colors = ['#1d8f6a', retainedColor, '#cf554d', '#a56a1c', '#8c2e2e', '#c57c36', '#21354d'];
+  const labels = ['Take-home', 'Reserves left', 'Corp tax', 'Er NIC', 'Income tax', 'Ee NIC', 'Div tax'];
+
+  if (!chart) {
+    chart = new Chart(document.getElementById('myChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: colors,
+          borderRadius: 6,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + fmt(ctx.parsed.y)
+            }
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: value => (value < 0 ? '-£' + Math.round(Math.abs(value) / 1000) + 'k' : '£' + Math.round(value / 1000) + 'k'),
+              font: { size: 10 },
+              color: '#b3a58f'
+            },
+            grid: { color: 'rgba(128,128,128,0.12)' },
+            border: { display: false }
+          },
+          x: {
+            ticks: {
+              font: { size: 10 },
+              color: '#b3a58f',
+              maxRotation: 20,
+              autoSkip: false
+            },
+            grid: { display: false },
+            border: { display: false }
+          }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    chart.data.datasets[0].backgroundColor = colors;
+    chart.update('none');
+  }
+}
+
+upd();
+</script>
+</body>
+</html>
